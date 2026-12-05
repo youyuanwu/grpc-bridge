@@ -14,8 +14,8 @@ tokio = { version = "1", features = ["full"] }
 bytes = "1"
 rustls-symcrypt = "0.2"
 tokio-util = "0.7"
-yarrp = { git = "https://github.com/youyuanwu/yarrp.git", rev = "a693add3a77d2e43dcbc508202eb2a26601f232b" }
-yarrp-rustls = { git = "https://github.com/youyuanwu/yarrp.git", rev = "a693add3a77d2e43dcbc508202eb2a26601f232b" }
+yarrp = { git = "https://github.com/youyuanwu/yarrp.git", rev = "0449d37a140f34ac10b36438470d5e9fa2ba823c" }
+yarrp-rustls = { git = "https://github.com/youyuanwu/yarrp.git", rev = "0449d37a140f34ac10b36438470d5e9fa2ba823c" }
 
 flatbuffers = { version = "25.12.19" }
 flatbuffers-util = { version = "0.1" }
