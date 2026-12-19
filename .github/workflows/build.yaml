@@ -25,10 +25,6 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
-    - name: set env symcrypt
-      shell: pwsh
-      run: echo "SYMCRYPT_LIB_PATH=${PWD}/build/_deps/symcrypt_release-src/dll" >> $env:GITHUB_ENV
-
     - name: setup dotnet
       uses: actions/setup-dotnet@v6
       with:
