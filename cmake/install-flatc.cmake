@@ -1,0 +1,76 @@
+cmake_minimum_required(VERSION 3.20)
+
+get_filename_component(workspace "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+file(STRINGS "${workspace}/Cargo.toml" flatbuffers_line
+     REGEX "^flatbuffers[ \t]*=[ \t]*\"[0-9]+\\.[0-9]+\\.[0-9]+\"$")
+if(NOT flatbuffers_line MATCHES "\"([0-9]+\\.[0-9]+\\.[0-9]+)\"$")
+  message(FATAL_ERROR "Expected an explicit flatbuffers version in Cargo.toml")
+endif()
+set(version "${CMAKE_MATCH_1}")
+
+if(NOT CMAKE_HOST_WIN32)
+  execute_process(COMMAND uname -m OUTPUT_VARIABLE arch
+                  OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+endif()
+set(exe_name "flatc")
+if(CMAKE_HOST_WIN32)
+  set(asset "Windows.flatc.binary.zip")
+  set(exe_name "flatc.exe")
+  set(sha256 "941472ec6cddf8c08ffca6ad93d7b2894bfa58c57bac658ac3f059ecd148bb2f")
+elseif(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux" AND arch STREQUAL "x86_64")
+  set(asset "Linux.flatc.binary.clang++-18.zip")
+  set(sha256 "14a98a8c2b8979e99edbbe0878e3cd50a0bec05bba69ffdb71319612d669060a")
+elseif(CMAKE_HOST_APPLE AND arch STREQUAL "arm64")
+  set(asset "Mac.flatc.binary.zip")
+  set(sha256 "ab257bb0afb60c92548e725a3a70f7005bc78aff64d3e94f6687a0b10370b61c")
+elseif(CMAKE_HOST_APPLE AND arch STREQUAL "x86_64")
+  set(asset "MacIntel.flatc.binary.zip")
+  set(sha256 "eb4f53846be6984b22dbf20c1c27c39310ab6f1c0b7313843842d65cfeac29ab")
+else()
+  message(FATAL_ERROR "No flatc release asset for ${CMAKE_HOST_SYSTEM_NAME}/${arch}")
+endif()
+
+# The digests above apply to this release only.
+if(NOT version STREQUAL "26.12.11")
+  message(FATAL_ERROR "Update the pinned flatc SHA-256 digests for ${version}")
+endif()
+
+set(root "${workspace}/.tools/flatc")
+set(install_dir "${root}/${version}")
+set(exe "${install_dir}/${exe_name}")
+set(expected "flatc version ${version}")
+if(EXISTS "${exe}")
+  execute_process(COMMAND "${exe}" --version RESULT_VARIABLE result
+                  OUTPUT_VARIABLE installed OUTPUT_STRIP_TRAILING_WHITESPACE)
+endif()
+
+if(NOT result STREQUAL "0" OR NOT installed STREQUAL expected)
+  file(MAKE_DIRECTORY "${install_dir}")
+  set(archive "${install_dir}/flatc.zip")
+  set(url "https://github.com/google/flatbuffers/releases/download/v${version}/${asset}")
+  message(STATUS "Downloading ${url}")
+  execute_process(COMMAND curl --fail --silent --show-error --location --retry 3
+                          --output "${archive}" "${url}"
+                  RESULT_VARIABLE download_result)
+  if(NOT download_result STREQUAL "0")
+    file(REMOVE "${archive}")
+    message(FATAL_ERROR "flatc download failed: ${download_result}")
+  endif()
+  file(SHA256 "${archive}" actual_sha256)
+  if(NOT actual_sha256 STREQUAL sha256)
+    file(REMOVE "${archive}")
+    message(FATAL_ERROR "Unexpected SHA-256 for ${asset}: ${actual_sha256}")
+  endif()
+  file(ARCHIVE_EXTRACT INPUT "${archive}" DESTINATION "${install_dir}" PATTERNS "${exe_name}")
+  file(REMOVE "${archive}")
+  file(CHMOD "${exe}" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+                                 GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+  execute_process(COMMAND "${exe}" --version OUTPUT_VARIABLE installed
+                  OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+  if(NOT installed STREQUAL expected)
+    message(FATAL_ERROR "Expected '${expected}', got '${installed}'")
+  endif()
+endif()
+
+file(WRITE "${root}/path.txt" "${exe}\n")
+message(STATUS "Using ${expected}: ${exe}")

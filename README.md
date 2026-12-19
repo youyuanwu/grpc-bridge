@@ -27,6 +27,21 @@ cmake -P cmake/install-grpc-rust-tools.cmake
 The tools are installed in `.tools/grpc-rust/bin`. The `grpc-tests` build
 script uses this fixed repository-local path, so no `PATH` changes are needed.
 
+### FlatBuffers compiler
+
+Before building the Rust FlatBuffers example, install the matching `flatc`
+release and set `FLATC_PATH` in your shell. The installer verifies the release
+archive's SHA-256 and keeps the compiler in `.tools/flatc/`.
+
+```powershell
+cmake -P cmake/install-flatc.cmake
+$env:FLATC_PATH = Get-Content .tools/flatc/path.txt
+```
+
+In Bash, use `export FLATC_PATH="$(cat .tools/flatc/path.txt)"` after running
+the installer. Set `FLATC_PATH` before configuring CMake to use the same
+compiler for C++ code generation; otherwise CMake uses vcpkg's `flatc`.
+
 ### Run example
 ```ps1
 # start the server on unix socket

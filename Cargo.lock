@@ -266,7 +266,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -298,12 +298,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "flatbuffers-build"
-version = "0.2.4+flatc-25.12.19"
+name = "flatbuffers"
+version = "26.12.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2859e0a9c8f4ea7ba413bb92c799559b78215976bb74dad2f5f618fad8fce50"
+checksum = "2b0b29c95a6f9bbe80ede8bc6954f7d58185a9efa2b6de5d37f5fc4234c52a60"
 dependencies = [
- "thiserror 1.0.69",
+ "bitflags",
+ "rustc_version",
 ]
 
 [[package]]
@@ -313,7 +314,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3c29b83e11dbe84a256acfb8f3ea3637204a6b1b08257cbf1b7dfd48f8ef0904"
 dependencies = [
  "anyhow",
- "flatbuffers",
+ "flatbuffers 25.12.19",
  "num-traits",
  "thiserror 1.0.69",
 ]
@@ -323,7 +324,7 @@ name = "flatbuffers-test"
 version = "0.1.0"
 dependencies = [
  "bytes",
- "flatbuffers",
+ "flatbuffers 26.12.11",
  "flatbuffers-tonic",
  "flatbuffers-tonic-build",
  "flatbuffers-util",
@@ -335,41 +336,40 @@ dependencies = [
 
 [[package]]
 name = "flatbuffers-tonic"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dfa41e237e0826bf8004ecf1a86c4f213aa0c2c2d68dacd4bc95c66783942999"
+checksum = "35dc057de6ff50363790a51e4580e923f214814698e8408c10c7523260a918bf"
 dependencies = [
  "bytes",
- "flatbuffers",
+ "flatbuffers 26.12.11",
  "flatbuffers-util",
  "tonic",
 ]
 
 [[package]]
 name = "flatbuffers-tonic-build"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8cf0b512e15a46617e0b4e51c095b552747e39e066fbcf38aeafa2c8eceec6ba"
+checksum = "4113858091e998098a118c5e61abbf5504564090338b7ba51cd54d826104c90a"
 dependencies = [
- "flatbuffers-build",
  "flatbuffers-util",
  "heck",
- "prettyplease 0.2.37",
+ "prettyplease 0.3.0",
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.5",
  "tonic-build",
  "tonic-prost-build",
 ]
 
 [[package]]
 name = "flatbuffers-util"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12a5d39f276c4162b1410059b899985a537a86b3e22c332c771f839bb1afdbb7"
+checksum = "6b75f04fc06d1bc2f82c36701f4ea37e5df1bb64f5f86ba7909431d6629ad23b"
 dependencies = [
  "bytes",
- "flatbuffers",
+ "flatbuffers 26.12.11",
  "flatbuffers-reflection",
 ]
 
@@ -1558,7 +1558,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1625,7 +1625,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1891,10 +1891,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.2",
  "once_cell",
  "rustix",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2493,7 +2493,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -31,21 +31,13 @@ jobs:
         dotnet-version: 
           10.0.x
 
-    # install flatc
-    - name: Install flatc windows
-      if: runner.os == 'Windows'
+    - name: Install flatc
       shell: pwsh
       run: |
-        Invoke-WebRequest -Uri https://github.com/google/flatbuffers/releases/download/v25.12.19/Windows.flatc.binary.zip -OutFile flatc.zip
-        Expand-Archive -Path flatc.zip -DestinationPath "$env:RUNNER_TEMP\flatc"
-        echo "$env:RUNNER_TEMP\flatc" >> $env:GITHUB_PATH
-    
-    - name: Install flatc ubuntu
-      if: runner.os == 'Linux'
-      run: |
-        wget https://github.com/google/flatbuffers/releases/download/v25.12.19/Linux.flatc.binary.clang++-18.zip
-        unzip Linux.flatc.binary.clang++-18.zip
-        sudo mv flatc /usr/local/bin/
+        cmake -P cmake/install-flatc.cmake
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        $flatc = Get-Content .tools/flatc/path.txt
+        "FLATC_PATH=$flatc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
     - name: Install gRPC Rust codegen tools
       shell: pwsh
@@ -64,8 +56,8 @@ jobs:
     - name: Setup vcpkg (it does not install any package yet)
       uses: lukka/run-vcpkg@v11
       with:
-        # vcpkg release tag: 2026.06.24
-        vcpkgGitCommitId: 52c9e08cdf8580d2d9762f547d22b96fd81e82f2
+        # First vcpkg revision with FlatBuffers 26.12.11.
+        vcpkgGitCommitId: ea79ec75d15f03fb1ea62bf717703aa52f96d5fa
       env:
           VCPKG_BINARY_SOURCES: default,rw
 

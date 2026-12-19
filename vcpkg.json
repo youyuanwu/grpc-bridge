@@ -2,18 +2,18 @@
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
   "name": "grpc-bridge",
   "version": "0.0.1",
-  "builtin-baseline": "52c9e08cdf8580d2d9762f547d22b96fd81e82f2",
+  "builtin-baseline": "ea79ec75d15f03fb1ea62bf717703aa52f96d5fa",
   "dependencies": [
     "grpc",
     {
       "name": "flatbuffers",
-      "version>=": "25.12.19"
+      "version>=": "26.12.11"
     }
   ],
   "overrides": [
     {
       "name": "flatbuffers",
-      "version": "25.12.19"
+      "version": "26.12.11"
     }
   ]
 }
