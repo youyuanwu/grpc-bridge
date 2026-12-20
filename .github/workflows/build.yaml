@@ -1,20 +1,13 @@
 name: build
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
-  rust-toolchain:
-    runs-on: ubuntu-latest
-    outputs:
-      channel: ${{ steps.read.outputs.channel }}
-    steps:
-    - uses: actions/checkout@v7
-    - name: Read rust toolchain version
-      id: read
-      run: echo "channel=$(awk -F '\"' '/^channel/ {print $2}' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
-
   build:
-    needs: rust-toolchain
     runs-on: ${{ matrix.os }}
     timeout-minutes: 150 # vcpkg might take time from cold cache for 100 mins minimum.
     strategy:
@@ -55,11 +48,10 @@ jobs:
         $protoc = Join-Path $env:GITHUB_WORKSPACE ".tools/grpc-rust/bin/protoc$suffix"
         "PROTOC=$protoc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
-    - name: Install rust stable
-      uses: dtolnay/rust-toolchain@stable
+    - name: Set up Rust
+      uses: actions-rust-lang/setup-rust-toolchain@v2
       with:
-        toolchain: ${{ needs.rust-toolchain.outputs.channel }}
-        components: rustfmt, clippy
+        build-warnings: warn
 
     - name: Setup vcpkg (it does not install any package yet)
       uses: lukka/run-vcpkg@v11
